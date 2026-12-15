@@ -916,7 +916,7 @@ function renderPicksTab() {
   el.innerHTML = `
     <div class="card">
       <div class="week-header"><h2 style="margin:0;">Week ${CURRENT_WEEK} Picks</h2></div>
-      <p class="muted lock-msg">Picks lock ${new Date(PICKS_LOCK_AT).toLocaleString('en-US', { weekday: 'long', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}, right before the first Sunday game. Heads up: if you submit after ${esc(GAMES[0].matchup)} (${esc(GAMES[0].kickoff)}) has already kicked off, that pick will be scored as incorrect no matter what you choose — you'll already know the result by then, so it can't count in your favor.</p>
+      <p class="muted lock-msg">Picks lock ${new Date(PICKS_LOCK_AT).toLocaleString('en-US', { weekday: 'long', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}, right before the first Saturday game. Heads up: if you submit after ${esc(GAMES[0].matchup)} (${esc(GAMES[0].kickoff)}) has already kicked off, that pick will be scored as incorrect no matter what you choose — you'll already know the result by then, so it can't count in your favor.</p>
       <div class="field-block">
         <label class="field-label">Your Name</label>
         <input type="text" id="yourName" placeholder="Enter your name">
