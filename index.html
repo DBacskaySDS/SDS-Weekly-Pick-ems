@@ -393,6 +393,13 @@ const TRACKER_TEXT = `
 | 14 | Thomas Catalano | 10 | 15 | 42 | 36 | 6 | 5 | N |
 | 14 | Devon Bacskay | 8 | 15 | 37 | 36 | 1 | 6 | N |
 | 14 | Rhonda | 7 | 15 | 45 | 36 | 9 | 7 | N |
+| 15 | Devon Bacskay | 10 | 16 | 41 | 43 | 2 | 1 | Y |
+| 15 | Steve Papoutsis | 10 | 16 | 34 | 43 | 9 | 2 | N |
+| 15 | Minkz | 8 | 16 | 42 | 43 | 1 | 3 | N |
+| 15 | Rhonda | 8 | 16 | 41 | 43 | 2 | 4 | N |
+| 15 | Ahmed Khalifa | 8 | 16 | 38 | 43 | 5 | 5 | N |
+| 15 | Nixon | 8 | 16 | 49 | 43 | 6 | 6 | N |
+| 15 | Thomas Catalano | 7 | 16 | 40 | 43 | 3 | 7 | N |
 `;
 
 function esc(s) {
@@ -639,43 +646,42 @@ function renderLeaderboard() {
 // need to change. NOTE: unlike the F&F pool, SDS creates a brand-new Form + Sheet
 // each week — so FORM_ACTION_URL, NAME_ENTRY, TIEBREAKER_ENTRY, each game's entry
 // ID, and PICKS_CSV_URL below all need to be swapped out weekly, not just edited.
-    const CURRENT_WEEK = 15;
+    const CURRENT_WEEK = 16;
   // Picks lock right before the first game of the week kicks off (usually Sunday morning) — update this every week
-          // Week 15 exception: 2 Saturday games, so lock is set to right before the first Saturday kickoff (in UTC). Sat 12/19/2026 5:00 PM ET (EST, UTC-5) = below.
-        const PICKS_LOCK_AT = "2026-12-19T22:00:00Z";
+        const PICKS_LOCK_AT = "2026-12-27T18:00:00Z";
   // First (Thursday) game kickoff — a pick submitted after this time still gets in (form stays open till Sunday),
   // but that one game's pick is scored as incorrect no matter what was picked, since the result is already known.
-            const FIRST_GAME_KICKOFF_AT = "2026-12-18T01:15:00Z";
+            const FIRST_GAME_KICKOFF_AT = "2026-12-25T01:15:00Z";
   function isPicksLocked() {
   return Date.now() >= new Date(PICKS_LOCK_AT).getTime();
 }
-const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLScVLSKZ6OTpPsQ657isOOokg81QZyGkI1jzNzxxsf-I4QZJNA/formResponse";
-const NAME_ENTRY = "entry.2061585122";
-const TIEBREAKER_ENTRY = "entry.964036919";
+const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf9NKnf9zV3fAK8bHb1NLxVeQ2rd-lH5LgiRO01MnMiWvbPvA/formResponse";
+const NAME_ENTRY = "entry.86721832";
+const TIEBREAKER_ENTRY = "entry.1209714778";
   const GAMES = [
-      { matchup: "San Francisco 49ers @ Los Angeles Chargers", kickoff: "Thu 12/17 8:15 PM ET (Prime Video)", away: "San Francisco 49ers", home: "Los Angeles Chargers", entry: "entry.174864998" },
-      { matchup: "Seattle Seahawks @ Philadelphia Eagles", kickoff: "Sat 12/19 5:00 PM ET (FOX)", away: "Seattle Seahawks", home: "Philadelphia Eagles", entry: "entry.1593028323" },
-      { matchup: "Chicago Bears @ Buffalo Bills", kickoff: "Sat 12/19 8:20 PM ET (CBS)", away: "Chicago Bears", home: "Buffalo Bills", entry: "entry.884198563" },
-      { matchup: "Miami Dolphins @ Green Bay Packers", kickoff: "Sun 12/20 1:00 PM ET (FOX)", away: "Miami Dolphins", home: "Green Bay Packers", entry: "entry.270446603" },
-      { matchup: "Indianapolis Colts @ Tennessee Titans", kickoff: "Sun 12/20 1:00 PM ET (CBS)", away: "Indianapolis Colts", home: "Tennessee Titans", entry: "entry.1724022485" },
-      { matchup: "Cleveland Browns @ New York Giants", kickoff: "Sun 12/20 1:00 PM ET (CBS)", away: "Cleveland Browns", home: "New York Giants", entry: "entry.2145791993" },
-      { matchup: "Baltimore Ravens @ Pittsburgh Steelers", kickoff: "Sun 12/20 1:00 PM ET (CBS)", away: "Baltimore Ravens", home: "Pittsburgh Steelers", entry: "entry.853140218" },
-      { matchup: "New Orleans Saints @ Tampa Bay Buccaneers", kickoff: "Sun 12/20 1:00 PM ET (FOX)", away: "New Orleans Saints", home: "Tampa Bay Buccaneers", entry: "entry.1862426406" },
-      { matchup: "Atlanta Falcons @ Washington Commanders", kickoff: "Sun 12/20 1:00 PM ET (FOX)", away: "Atlanta Falcons", home: "Washington Commanders", entry: "entry.193149861" },
-      { matchup: "Cincinnati Bengals @ Carolina Panthers", kickoff: "Sun 12/20 1:00 PM ET (FOX)", away: "Cincinnati Bengals", home: "Carolina Panthers", entry: "entry.902964730" },
-      { matchup: "Jacksonville Jaguars @ Houston Texans", kickoff: "Sun 12/20 1:00 PM ET (CBS)", away: "Jacksonville Jaguars", home: "Houston Texans", entry: "entry.974367295" },
-      { matchup: "New York Jets @ Arizona Cardinals", kickoff: "Sun 12/20 4:05 PM ET (FOX)", away: "New York Jets", home: "Arizona Cardinals", entry: "entry.923438906" },
-      { matchup: "Denver Broncos @ Las Vegas Raiders", kickoff: "Sun 12/20 4:25 PM ET (CBS)", away: "Denver Broncos", home: "Las Vegas Raiders", entry: "entry.2108519832" },
-      { matchup: "Dallas Cowboys @ Los Angeles Rams", kickoff: "Sun 12/20 4:25 PM ET (CBS)", away: "Dallas Cowboys", home: "Los Angeles Rams", entry: "entry.626568548" },
-      { matchup: "Detroit Lions @ Minnesota Vikings", kickoff: "Sun 12/20 8:20 PM ET (NBC)", away: "Detroit Lions", home: "Minnesota Vikings", entry: "entry.1602658246" },
-      { matchup: "New England Patriots @ Kansas City Chiefs", kickoff: "Mon 12/21 8:15 PM ET (ESPN/ABC)", away: "New England Patriots", home: "Kansas City Chiefs", entry: "entry.1053851985", tiebreaker: true }
+      { matchup: "Houston Texans @ Philadelphia Eagles", kickoff: "Thu 12/24 8:15 PM ET (Prime Video)", away: "Houston Texans", home: "Philadelphia Eagles", entry: "entry.1628236047" },
+      { matchup: "Green Bay Packers @ Chicago Bears", kickoff: "Fri 12/25 1:00 PM ET (Netflix)", away: "Green Bay Packers", home: "Chicago Bears", entry: "entry.1501329780" },
+      { matchup: "Buffalo Bills @ Denver Broncos", kickoff: "Fri 12/25 4:30 PM ET (Netflix)", away: "Buffalo Bills", home: "Denver Broncos", entry: "entry.1420827838" },
+      { matchup: "Los Angeles Rams @ Seattle Seahawks", kickoff: "Fri 12/25 8:15 PM ET (Fox)", away: "Los Angeles Rams", home: "Seattle Seahawks", entry: "entry.1614012448" },
+      { matchup: "Cincinnati Bengals @ Indianapolis Colts", kickoff: "Sat 12/26 4:30 PM ET (NFL Network)", away: "Cincinnati Bengals", home: "Indianapolis Colts", entry: "entry.1512679999" },
+      { matchup: "Washington Commanders @ Minnesota Vikings", kickoff: "Sat 12/26 8:00 PM ET (NFL Network)", away: "Washington Commanders", home: "Minnesota Vikings", entry: "entry.320080652" },
+      { matchup: "Tampa Bay Buccaneers @ Atlanta Falcons", kickoff: "Sun 12/27 1:00 PM ET (CBS)", away: "Tampa Bay Buccaneers", home: "Atlanta Falcons", entry: "entry.1990014598" },
+      { matchup: "Los Angeles Chargers @ Miami Dolphins", kickoff: "Sun 12/27 1:00 PM ET (Fox)", away: "Los Angeles Chargers", home: "Miami Dolphins", entry: "entry.367681014" },
+      { matchup: "Arizona Cardinals @ New Orleans Saints", kickoff: "Sun 12/27 1:00 PM ET (Fox)", away: "Arizona Cardinals", home: "New Orleans Saints", entry: "entry.1759240388" },
+      { matchup: "New England Patriots @ New York Jets", kickoff: "Sun 12/27 1:00 PM ET (CBS)", away: "New England Patriots", home: "New York Jets", entry: "entry.64750588" },
+      { matchup: "Carolina Panthers @ Pittsburgh Steelers", kickoff: "Sun 12/27 1:00 PM ET (Fox)", away: "Carolina Panthers", home: "Pittsburgh Steelers", entry: "entry.1758800114" },
+      { matchup: "Cleveland Browns @ Baltimore Ravens", kickoff: "Sun 12/27 1:00 PM ET (CBS)", away: "Cleveland Browns", home: "Baltimore Ravens", entry: "entry.1888282790" },
+      { matchup: "Tennessee Titans @ Las Vegas Raiders", kickoff: "Sun 12/27 4:05 PM ET (Fox)", away: "Tennessee Titans", home: "Las Vegas Raiders", entry: "entry.267786202" },
+      { matchup: "San Francisco 49ers @ Kansas City Chiefs", kickoff: "Sun 12/27 4:25 PM ET (CBS)", away: "San Francisco 49ers", home: "Kansas City Chiefs", entry: "entry.1754431676" },
+      { matchup: "Jacksonville Jaguars @ Dallas Cowboys", kickoff: "Sun 12/27 8:20 PM ET (NBC)", away: "Jacksonville Jaguars", home: "Dallas Cowboys", entry: "entry.145141918" },
+      { matchup: "New York Giants @ Detroit Lions", kickoff: "Mon 12/28 8:15 PM ET (ESPN/ABC)", away: "New York Giants", home: "Detroit Lions", entry: "entry.1970027856", tiebreaker: true }
 ];
 
 // ---------- Live "Week N Picks" — reads straight from the Form's response sheet ----------
 // Published-to-web CSV of the Form's linked response sheet. Update this every week once
 // the new Form/Sheet is created (Form editor -> Responses -> View in Sheets -> File ->
 // Share -> Publish to web -> select the "Form Responses" sheet -> format CSV -> Publish).
-const PICKS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSFqceoyMXXEg_OF4klWb4_Xx5VxNFab2UIl_fddxj7kHot-TZxs4a37YEtktZIuqUb8bB3-2mytQBl/pub?gid=2018708185&single=true&output=csv";
+const PICKS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQX6pq1ThzsvbkErLUEpVS_bYeWksTlmA26NgzqzIbk8V7BM4wcyo6QGuN19ACF8XNTs-gBZEqy76iU/pub?gid=796603887&single=true&output=csv";
   
 
 function parseCSV(text) {
